@@ -26,6 +26,10 @@ lake env lean SixAudit.lean
 
 The audit prints the theorem and dependencies for both the threshold and finite-exception statements. The expected standard axioms are propext, Classical.choice and Quot.sound. See [the conclusion](lean/ExactPath/OrdinarySixSites.lean) and [the graph labeling definition](lean/ExactPath/Basic.lean). To check the entire larger development, run `lake build` then `lake env lean Audit.lean`. The latter target includes additional research lemmas beyond the five main statements. The uniform bounded-complement consequence is a prose deduction.
 
+## Release verification
+
+On 12 December 2026 a fresh build of ExactPath.OrdinarySixSites completed successfully (3,339 Lake jobs including dependencies). Both printed statements used only propext, Classical.choice and Quot.sound. All 1,183 original Lean inputs in this release matched the build checkout after line ending normalization. This was a targeted rebuild of Theorem 1. We did not rerun the entire aggregate audit for this release. All 15 Python verification entry points ran successfully, including `python checks/verify_interval_tree_joins.py 14`.
+
 ## Reproduce finite checks
 
 Use Python 3.12 with assertions enabled in the repository root. No third-party Python packages are needed for the following checks.
