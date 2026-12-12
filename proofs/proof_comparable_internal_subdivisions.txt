@@ -1,0 +1,126 @@
+Several long subdivision sites with comparable lengths
+
+Theorem A. Fix a finite tree H and a simple path in H. Independently
+subdivide any or all edges on that path. Only finitely many vectors
+of subdivision counts give a tree without an alpha-labeling.
+
+Theorem B. Fix H and ANY set of at most three distinct edges, including
+internal edges. Independently subdivide them. Again only finitely many
+vectors fail to give alpha-labelings. Equal increments are permitted.
+This strengthens the bounded-difference limitation at the end of
+proof_comparable_path_extensions.txt. No general threshold, novelty
+or solution of GTC is claimed.
+
+Use the even-arm attachment and band inversion of that note. In a
+class of size c define opposite offsets e,c-1-e; e is measured from
+the nearer-direction global extreme (rank for a low vertex, m-rank
+for a high one). Global complement preserves outward offsets. An
+even pendant extension of 2u vertices is available if u>e at its
+base; its tip has outward offset e, its inward offset grows by u,
+and the outward offsets of all old vertices grow by u. Inversion
+exchanges inward and outward offsets.
+
+Outer wing. Let an alpha tree B have a chosen port w, class size c
+and outward offset x; put y=c-1-x. Complement to make w low. After
+a 2p-arm at w, band inversion, and a 2q-arm at the tip, the final
+tip is low with offsets
+                        (p+y, q+x).
+Indeed after the first attachment its outward offset is x and its
+inward offset p+y. The two requirements are p>x and q>p+y.
+Original vertices z of B have outward/inward offsets q+c_z-1-e_z
+and p+e_z. A final inverse and complement turn the free tip of
+outward offset s=p+y into a HIGH vertex of rank L+s, where L is
+the new low-class size. They leave every original vertex z at
+outward offset p+e_z. This is the port carried forward.
+
+Join this wing to ANY alpha tree with the chosen inner mark low at
+rank s (a high mark can first be made low by complement). Insert the
+inner tree into the gap after the wing's low band: raise old inner
+ranks by L, raise the wing high ranks by the inner order I, and add
+the bridge. The bridge has length I, inner lengths are 1,...,I-1
+and wing lengths are raised by I. The labeling is alpha. Wing outward
+offsets do not change; each inner vertex's outward offset grows by
+the width of its side of the wing, and its inward offset is unchanged.
+
+Chain transmission. For a connector of length 2n+1 to B and given
+s>=c, put p=s-y and q=n-p. For n>=2s-y+1 this meets both requirements
+and gives precisely that connector. At ANY specified exit vertex z of
+B, the outward offset in the joined tree is now
+                         s_next=s-y+e_z.
+In particular the increase or decrease is a constant of B independent
+of n and of the size of the inner tree.
+
+To prove A, suppose a sequence of failures has unbounded total size.
+Pass to a subsequence in which each count is fixed or diverges and
+parities are fixed. Absorb fixed subdivisions. Removing the remaining
+designated edges gives fixed components arranged in a chain. Make
+fixed alpha seeds for them by consuming constant initial portions
+of the long connectors: at the first component append a sufficiently
+long fixed stub toward the second; at each subsequent one append a
+sufficiently long fixed stub toward the preceding one. Kotzig's
+one-edge eventual alpha theorem applied to a pendant edge permits
+every sufficiently large stub length, hence either parity. Choose
+these parities so that the unused connector lengths are odd.
+The stubs' tips replace the original ports at their respective
+ends. Each unused connector still tends to infinity.
+At the first outgoing mark attach an additional even path of
+sufficiently large FIXED half-length and invert bands. Its tip
+offset is then arbitrarily large (c+p-1-e). Choose it greater
+than twice the sum of the fixed subsequent seed orders. This even
+preparation leaves connector parity unchanged. Process the chain
+successively by the transmission formula, complementing if the
+next mark is high. All s stay bounded constants and are sufficiently
+large for the next c by the initial choice and |s_next-s|<=|B|.
+Every long connector meets its length requirement eventually.
+This contradicts failure. The one-component case without any
+diverging count cannot occur in an unbounded sequence.
+
+For B the only new configuration is three diverging edges whose
+deletion leaves a central component with three outer neighbors.
+Prepare fixed alpha seeds by stubs just as above: one stub from the
+center toward the first arm, and one from each outer component
+toward the center, choosing fixed parities to leave odd lengths.
+The following more flexible port rule is useful.
+
+Write 2n+1 for a remaining connector length, and s for the requested
+inner outward offset. If both s and t=c+n-1-s are at least c and
+|s-t|>min(x,y), the wing can be made. Initially invert B if necessary
+so its smaller offset is x. Choose p=min(s,t)-y and q=max(s,t)-x.
+Then p+q=n, p>x, q>p+y because max(s,t)-min(s,t)>x. The tip has offsets (min(s,t),max(s,t)).
+If necessary invert once to place s outward, and apply inverse and
+complement as in the join. No exit offset is needed for this wing.
+Its two color-class widths are n plus one of the two fixed seed
+widths, regardless of the choices.
+
+Write the three odd lengths as 2n_i+1, ordered n_1<=n_2<=n_3,
+all tending to infinity. All O(1) terms below are bounded by a
+constant of the fixed seeds, uniformly in the n_i and in the two
+values of lambda. Attach a prefix of 2k vertices at the first
+central port, k=floor(lambda*n_1), with lambda=1/8 or 1/5. Invert
+bands. The new free tip is at outward offset k+O(1); the other
+central marks are at bounded outward offsets and have inward
+offsets k+O(1). Complete connector 1 using the flexible rule with
+n=n_1-k: its two requested offsets are k+O(1), n_1-2k+O(1).
+They both grow and their gap grows since lambda<=1/5. After this
+join the two other central marks have outward offsets n_1-k+O(1)
+and inward offsets k+O(1).
+
+Now complete connector 2 with requested s=n_1-k+O(1), n=n_2.
+Both s and c+n_2-1-s grow, since n_2>=n_1. Choose lambda to
+ensure their difference grows as well: the two candidate numbers
+2(1-lambda)n_1 are separated by 3n_1/20, hence one lies at least
+3n_1/40 from n_2. The bounded rounding and seed terms cannot
+overcome this gap. Use that choice from the start. After connector
+2, invert bands: the last central mark has outward offset k+O(1)
+because its inward offset was unaffected by the last join. With
+n=n_3>=n_1 both requested offsets grow and their gap grows since
+2k<=2n_1/5. The third wing therefore fits. The assembled tree has
+the exact three target lengths and is alpha, a contradiction.
+All checks use the original fixed tree only to bound constants.
+
+Literature inputs: Kotzig's one-edge theorem, stated as Theorem 2.74
+in https://arxiv.org/html/1403.1564v1 ; the even bipartite path
+endpoint result, Lemma 5.5 in
+https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p035.pdf .
+The fixed initial cores need no assumption of gracefulness.
+

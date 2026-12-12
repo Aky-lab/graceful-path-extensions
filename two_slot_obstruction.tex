@@ -1,0 +1,81 @@
+\subsection*{A two-edge arm can require separated simultaneous insertions}
+Here the initial graceful order can be chosen freely, and an insertion
+preserves the relative order of the old vertices. Consider extending a
+specified vertex $r$ by the two-edge path $rxy$. One can try inserting
+$x$ and then $y$, requiring the intermediate order to be graceful, or
+one can insert both at once in adjacent slots. The smallest predecessor
+for which both rules fail has ten vertices.
+
+Take the edges $AB,BC,BD,Cu,Dr$ and four further leaves at $A$.
+Exhausting all $10!$ permutations gives 1,152 graceful orders of the
+named vertices. Across them there are 384 graceful first insertions
+at $r$, none of which permits a graceful second insertion at $x$.
+No initial order permits a joint insertion in adjacent slots.
+Exactly 144 initial orders permit a joint insertion in separated slots.
+For the minimality check, generate all smaller trees by adding a leaf
+at every vertex, identifying isomorphic rooted trees by their sorted
+tuples of child types. Generate graceful orders by choosing one edge
+of each length on the ranks and retaining connected choices. For each
+rooted type test the two rules until one succeeds. All 486 rooted types
+on one through nine vertices have such a witness.
+
+For any $t\ge1$ leaves at $A$, the following orders work. Give $A,B,C,D,u,r$ and one leaf ranks $(0,6,2,4,3,1,5)$, with
+the other leaves at successive ranks from 7. Open final slots 4 and 6
+for $y$ and $x$ respectively. The displayed old ranks become
+$(0,8,2,5,3,1,7)$. Their six edges have lengths $8,6,3,1,4,7$,
+and the arm supplies 5 and 2. All further leaves supply their own
+ranks from 9 on. Only the case $t=4$ is needed for the obstruction.
+
+A cut in an order is regular if opening a slot there leaves distinct
+lengths on the old edges. Precisely the crossing lengths must form a
+suffix: a collision occurs exactly when length $d$ crosses and $d+1$
+does not. After a successful one-slot insertion the old lengths remain
+in their original increasing order. Any regular cut in the new order
+therefore projects to a regular cut in the predecessor, by restricting
+its suffix to the old edges. Iteration shows why a sequence of successful
+one-slot insertions cannot open an originally irregular gap.
+
+\paragraph{Four candidate locations for short arms.}
+For an order on $0,\ldots,n-1$, $n\ge3$, the following tests decide
+all insertions of $rxy$ whose two new ranks differ by one or two.
+For adjacent slots $h,h+1$, the old length-one edge must cross gap
+$h$, fixing the gap uniquely. The old noncrossing lengths must be
+$2,4,\ldots,2t$ for some $t\ge0$. The bridge must then have length
+$B=2t+2$. Test whether the shifted rank of $r$ is distance $B$ from
+either new slot. These conditions are sufficient as well as necessary.
+
+For slots $h,h+2$, the intervening old vertex $v$ has old rank $h$.
+It cannot meet the old length-one edge, which would acquire length two.
+It must be an endpoint or the midpoint of the length-two edge, since
+otherwise that edge retains length two. These give three candidate
+vertices. Let $I$ count edges lying entirely below or entirely above
+$v$, and $e$ be its degree. The bridge length is forced to be
+\[
+ B=2I+e+1.
+\]
+Indeed the old lengths gain respectively zero, one, or two according
+as their edges lie on one side, meet $v$, or cross from below to above.
+Their total gain is $2(n-1)-2I-e$, whereas the two new lengths must
+complete a total gain of $2n+1$.
+
+Write these gains in increasing order of old edge length as a word.
+The exact condition is one initial 0, followed by a concatenation of
+blocks 1 and 20 with $B-3$ entries in total, followed by only 2s.
+To prove this, the only possible inversions of shifted old lengths
+come from adjacent blocks 20. Replacing each by 11 swaps its two
+outputs into increasing order. With holes 2 and $B$, the sorted
+shifts must be 0, then $B-3$ ones, then twos. Reversing any of those
+swaps proves sufficiency. The first symbol is zero because a
+length-one edge avoiding $v$ cannot straddle it, so $B>2$.
+The same reasoning with only gains zero or two proves the adjacent
+criterion above, whose holes are 1 and $B$.
+
+Finally the old parent rank $p$ must be one of
+\[
+ h-B,\quad h-(B-2),\quad h+(B-2),\quad h+B.
+\]
+These are the solutions for either choice of the new intermediate
+vertex, accounting for the shift of old ranks above $h$. Discard
+ranks outside the old order. The word and bridge tests give a complete
+decision procedure at the four candidate locations. This counts slot
+locations, rather than four possible parents overall.

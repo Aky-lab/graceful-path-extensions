@@ -1,0 +1,62 @@
+Simultaneous insertion of two leaves
+
+H has m edges gracefully labeled by their differences 1,...,m.
+Embed its vertex labels in increasing order into 0,...,m+2 with two
+holes. Write t_d for the number of holes strictly between the new
+endpoints of old edge d. Its new length is y_d=d+t_d.
+
+Lemma. The old edges retain distinct lengths exactly when the word
+t_1,...,t_m consists of an initial run of zeros, followed by a
+concatenation of the blocks 1 and 20, followed by a final run of
+twos. Any of these parts may be empty. If the first part has p
+letters and the middle part has q letters, the missing lengths
+are p+1 and p+q+2.
+
+Proof. Assume distinctness. For indices differing by at least two,
+the earlier output cannot exceed the later one. The only inversions
+are therefore adjacent pairs 20, and they are disjoint. Replacing
+each inverted pair 20 by 11 sorts the y-values, since the outputs
+d+2,d+1 become d+1,d+2. Suppose the complement of this sorted
+list in 1,...,m+2 is A<B. The d-th sorted output is
+d+1_{d>=A}+1_{d>=B-1}. Its shifts thus form runs of 0,1,2, and
+all the replacements lie in the middle run. This proves necessity.
+Conversely replace the indicated 20 blocks by 11. This just swaps
+pairs of outputs, giving a strictly increasing list with the two
+claimed omissions. Hence the original outputs were distinct.
+
+For given parent vertices and the chosen holes, final gracefulness
+is equivalent to this word condition and equality of the two new
+pendant lengths with the two omissions, in either order.
+
+Example. H has edges 01,03,04,24 and identity vertex labels.
+Insert holes 1 and 2, giving old labels (0,3,4,5,6). In increasing
+order of old length the shifted lengths are (3,2,5,6), word 2022.
+Attach the leaf with label 1 to vertex 0 and the leaf with label 2
+to vertex 4. The pendant lengths are 1 and 4, completing 1,...,6.
+Deleting either new leaf alone and compressing the labels leaves
+the old edges of lengths 1 and 2 in H both with length 2. Thus both
+possible single-leaf intermediate labelings fail for this fixed
+construction.
+
+Consecutive block specialization. For k consecutive holes the old
+lengths are d+k*c_d, where c_d indicates crossing the single gap in
+the old order. Distinctness is equivalent to c_d<=c_{d+k} whenever
+both indices exist. Indeed a collision occurs precisely when d moves
+up by k and d+k stays fixed. If all k new leaves have the same old
+parent, their differences form a consecutive block [A,A+k-1].
+In that case the unique crossing indicators giving its complement
+are c_d=1_{d>=A}. To see uniqueness, fix any residue modulo k. The
+indicator along that residue is a run of zeros followed by ones,
+and the unique missing output in the residue identifies the switch.
+The displayed indicators give the stated complement. In particular,
+this type of repeated attachment offers no way around the ordinary
+one-leaf threshold: a construction of this form compresses to a
+valid single insertion at the same parent and gap. For a parent
+below the gap the first new label gives length A. For a parent
+above it the lone new label gives the old shifted parent minus the
+gap, again A, the smallest of the original k pendant lengths.
+
+Open step. Induction would require selecting leaves, a graceful
+predecessor labeling and holes that realize both the word and the
+two pendant lengths for every target tree. The lemma verifies
+proposed choices but supplies no universal selection theorem.

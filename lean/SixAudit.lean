@@ -1,0 +1,5 @@
+import ExactPath.OrdinarySixSites
+
+#check ExactPath.OrdinarySites.six_site_positive_lengths_threshold
+#print axioms ExactPath.OrdinarySites.six_site_positive_lengths_threshold
+#print axioms ExactPath.OrdinarySites.six_site_positive_lengths_finite_exceptions

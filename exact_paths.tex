@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Graceful trees from prescribed path extensions}
+\author{Akram Younso\\ \small Project director and contact person, Aky-lab\\
+\small\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a finite tree and choose at most six of its edges. Replacing them by paths of independent positive lengths gives a graceful tree for all but finitely many length vectors. No restriction on the ratios is required. In particular, a sufficiently large subdivision of a fixed tree is graceful if all but six lengths are bounded by a fixed constant. For an arbitrary number of paths connecting a bounded central tree to bounded peripheral trees, the sufficient minimum length is linear in the spread with absolute coefficient 80. For pendant paths of a common even length we describe when a fixed insertion procedure succeeds. For any fixed number of sites, two further length conditions give eventual $\alpha$-labelings on a subcubic spine or on an ordered rooted contraction. We give the main reductions here. Detailed constructions and Lean formalizations are supplied in the accompanying archive.
+\end{abstract}
+
+A graceful labeling of a tree with $m$ edges is a bijection onto $\{0,\ldots,m\}$ inducing all differences $1,\ldots,m$. An $\alpha$-labeling also has a cut separating the labels of the two bipartition classes. All lengths below are edge counts. Every internal vertex used to make a connector belongs to the prescribed target. For path labeling inputs see Cattell \cite{cattell}, Ollis \cite[Lemma 5.5]{ollis} and Shan and Zhong \cite{shan}. In the companion leaf-extension theorem \cite{poly} the subdivided tree serves as a core and sufficiently many new leaves complete its labeling. Here all required differences must be realized within the specified paths and components.
+
+\section{Independent lengths at six fixed edges}
+\begin{theorem}
+Fix a finite tree $H$ and $k\le6$ distinct edges. Replace selected edge $i$ by a path of length $s_i\ge1$, leaving every other edge unchanged. The set of vectors $(s_1,\ldots,s_k)$ producing a nongraceful tree is finite.
+\end{theorem}
+Equivalently, there is a threshold on the total number of inserted vertices. Indeed, each set of vectors with bounded total is finite and a finite exceptional set has bounded total. Thus merely proving the result when the shortest length tends to infinity would give a weaker conclusion.
+
+\paragraph{A uniform consequence.}
+Fix $H$ and an integer $B\ge1$. For any assignment of positive lengths to all edges of $H$, suppose at most six lengths exceed $B$. Then all sufficiently large resulting trees are graceful, uniformly in the choice of these six or fewer edges. Indeed there are only finitely many choices of the exceptional sites and of the lengths up to $B$ elsewhere. Perform the latter subdivisions first. Theorem 1 leaves a finite set for each resulting core, so their union is finite. The same argument applies to up to six pendant paths at prescribed, possibly repeated vertices by adding one initial edge for each positive path and using its full prescribed length as the replacement length.
+
+\paragraph{Proof structure and dependencies.}
+The detailed proofs of the scale reduction and lifting lemmas are part of the supplement \cite{archive}. We explain how their hypotheses interact. In a hypothetical infinite exceptional sequence take a subsequence on which each coordinate is fixed or tends to infinity. Absorb fixed coordinates into the core and use induction on the number of varying sites. Divide by the maximum length $S$ and pass to a convergent subsequence. Call the sites of positive limiting ratio major. Cutting the major paths leaves components of order $o(S)$.
+
+If only one site is major, at most five varying sites remain on its two sides together. The smaller number is at most two, giving an eventual $\alpha$-labeling on that side by the small-pattern result of the supplement. The other side is eventually graceful by induction. A fixed side can take a bounded initial segment of the connector to obtain an $\alpha$-labeling by the pendant case of Kotzig's theorem \cite[Theorem 2.74]{superdock}. The remaining length eventually exceeds fourteen times the larger component order plus 24, as required by the prescribed-port connector lemma.
+
+With $d\ge2$ major sites, at most four varying minor sites remain. The four-leaf-pattern result in the supplement supplies $\alpha$-labeled components, again using bounded stubs for fixed components. The lifting lemma subdivides each major group into a fixed number of pieces of nearly equal orders. A graceful quotient order places each piece in two bands. Internal intervals leave one missing difference per quotient edge. The port construction realizes these missing differences by changing piece sizes within groups, preserving each group total. The crucial point is that the number of pieces stays fixed along the subsequence, so accumulated errors from components of order $o(S)$ are still $o(S)$. The quantitative margin estimates are in the five-site and comparable-subdivision notes of \cite{archive}.
+
+For at most five major edges the classification in the five-site note applies. With six major edges the contraction has seven vertices. The four-leaf argument covers at most four leaves. We describe the five-leaf case below. The final case is the six-star. Choose even approximating piece counts by doubling an approximation at half the target tolerance. Taking the group with smallest approximating count as the central one gives quotient lengths
+\[
+  2u_1-1,\quad 2u_2,\quad 2u_3,\quad 2u_4,\quad 2u_5,\quad 2u_6,
+  \qquad 2\le u_1\le\cdots\le u_6 .
+\]
+The parity choice takes place on this quotient. Here each major group is represented by $2u_i$ pieces. Only the central group includes the common branching piece, hence the subtraction of one on its leg. The expansion must restore each original $s_i$ exactly.
+
+For clarity, the remaining nonstar quotient with five leaves and two branching vertices has junction degrees three and four. Split its central chain. On one side use a three-arm spider with its hub at zero \cite[Theorem 3.2]{panpa}. On the other use a path with its marked hub at zero in an $\alpha$-order \cite{shan}. Extend the first side along all but the last central edge, appending a new maximum at zero and complementing at each step. Join the new zero to the marked path hub using the two-band join of the supplement. The case with just one branching vertex uses the five-leg spider result \cite{panpa}.
+
+If $u_6\ge u_1+u_2$, join the first two legs as an even-order path with hub labeled zero. The long even sixth leg can be attached while preserving the $\alpha$-labeling, and the three remaining legs form a graceful spider with zero at its hub. Invert the two bands of the $\alpha$-piece and insert the second labeling into its gap, identifying their hubs. Here the path index is $u_1+u_2-1$ and the extension has even length strictly greater than twice that index, as required in \cite[Theorems 3.1 and 3.2]{panpa}.
+
+If $u_6<u_1+u_2$, split the ranks into blocks with widths
+\[
+ a,b,c,d,e,f,f,e,d,c,b,a,\qquad
+ (a,b,c,d,e,f)=(u_1,u_2,u_5,u_4,u_6,u_3).
+\]
+Each leg path occupies a pair of reflected blocks. Its internal differences form an interval, leaving five missing lengths equal to twice the proper nonempty suffix sums of the six widths. Cattell's endpoint theorem \cite{cattell} permits each requested endpoint. Number the blocks from zero. For hub rank $x$ in block zero, the five bridge endpoints in decreasing order of length must lie in blocks $10,8,6,4,2$. Subtracting the required lengths from the respective block boundaries gives $\ell\le x<r$, where
+\begin{align*}
+\ell&=\max(0,a-b,a+b-c-d,a+b+c-d-e-f,\\
+&\hspace{35mm}a+b+c+d-2e-2f,a+b-2f),\\
+r&=\min(a,a+b-c,a+b+c-d-e,a+b+c+d-e-2f,a+b+c-2f).
+\end{align*}
+Write the sorted vector as the sum of the all-ones vector with coefficient $u_1+u_2-u_6$, the vector $(0,1,1,1,1,1)$ with coefficient $u_2-u_1$, and the vectors with $i$ initial ones followed by twos with coefficients $u_{i+1}-u_i$ for $2\le i\le5$. These coefficients are nonnegative. Substitution gives $(\ell,r)=(0,1)$ on the first generator and $(0,0)$ on each other generator. Subadditivity of the maximum and superadditivity of the minimum give $\ell=0$ and $r\ge u_1+u_2-u_6>0$. Hence $x=0$ works. The resulting graceful quotient invokes the exact expansion proved in the five-site note. This argument uses the indicated parity pattern and does not require a theorem for arbitrary six-legged spiders.
+
+\section{Many connectors with controlled spread}
+\begin{theorem}
+Let a central tree and each of $h\ge1$ peripheral trees have order at most $b$. Connect each peripheral tree to the center by a path between prescribed vertices, using disjoint new interiors. Central endpoints may repeat. Write $L$ for the shortest connector length and $D$ for the longest minus the shortest. There is $F(b)$ such that $L\ge80D+F(b)$ suffices for gracefulness independently of $h$.
+\end{theorem}
+Take one distinguished connector. Initial path segments at its central end and at all peripheral ends produce $\alpha$-labeled seeds of order at most $c=c(b)\ge b$. These segments are charged to their own connector lengths. Each remaining path and its seed or seeds form a piece of order $2w_i$, where $w_i$ may be half-integral. Then $\min_i w_i\ge L/2$ and $\Delta=\max_i w_i-\min_i w_i\le(D+2b)/2$.
+
+Pair the nondistinguished widths from the extremes inward, reserving a median if needed. The pair sums vary by at most $\Delta$. Subtract their average and order them by choosing deviations of opposite sign to the current partial sum. The discrepancy after every complete pair is at most $\Delta$. Reversing a pair leaves its width sum unchanged and reverses its contribution to the alternating error from the two bipartition sizes. Orient the pairs successively to keep that second discrepancy bounded by $c$. This controls the positions of the blocks uniformly even as $h$ grows.
+
+Specifically, with $E=\lceil13\Delta+3c+1\rceil$, the beginning of each required block differs by at most $E$ from the corresponding missing bridge length, in either orientation of the rank interval. The seed and path extensions in the connector proof realize the exact port offsets whenever $\min_i w_i\ge6E+25c+30$. Indeed $6E+25c+30\le39D+78b+43c+42$, which is at most $40D+130c+60$. Consequently the stated length hypothesis works with $F(b)=260c(b)+120$. Only the additive term depends on the component size.
+
+\section{Successive insertion of equal even paths}
+Fix a graceful core on $[0,n-1]$ and a cut immediately before $h$. Let $M=2b\ge2$. Assume the noncrossing differences are precisely $M,2M,\ldots,tM$, allowing $t=0$. At original vertices prescribe pendant paths of length $M$. In one insertion, give the new path vertices $M$ consecutive slots at the current cut in an $\alpha$-order and place the next cut between their two classes.
+
+\begin{theorem}
+For each path at an old rank $p$, set $x=p$ below the cut and $x=2h-1-p$ above it (including $p=h$). Let $l_0=h-(t+1)M$ and put $j=\lfloor(x-l_0)/b\rfloor$. Form one undirected edge between $j-1$ and $j$ per requested path. A sequence of the specified insertions exists exactly when this multigraph admits an Euler trail starting at zero, including the empty trail.
+\end{theorem}
+After $K$ insertions, the cut is at $H=h+Kb$. Write $l=H-(t'+1)M$ for the current noncrossing count $t'$. The inserted path supplies $1,\ldots,M-1$ internally. Crossing differences increase by $M$, leaving $(t'+1)M$ for the bridge. The needed local endpoint rank is $x-l$ on the low side or $M-1-(x-l)$ on the high side. The endpoint theorem for even-order $\alpha$-paths \cite{cattell} permits either prescribed rank when it lies in $[0,M-1]$. For $0\le x-l<b$ the bridge stays on its parent's side, and $l$ decreases by $b$. For $b\le x-l<2b$ the bridge crosses and $l$ increases by $b$. Thus in the state coordinate $(l-l_0)/b$ the insertion traverses exactly the assigned edge. Conversely a trail gives an order in which every requested endpoint is available.
+
+On an $\alpha$-core, positive even multiplicity at every old vertex gives consecutive occupied bins incident to state zero, with even degree throughout. An Euler circuit therefore suffices for independently prescribed positive even counts. A failed trail test excludes only this successive insertion procedure.
+
+\input{two_slot_obstruction}
+
+\input{restricted_regions}
+
+\section{Verification guide}
+The immutable supplement \cite{archive} contains the full proofs and code. Under \texttt{proofs/}, the six-arm parity note supplies the quotient, the four-leaf and five-site notes handle the induction, and the finite reduction note gives the block corrections. The star, even-packet, valley-spine and ordered-branch notes treat Theorems 2--5. In \texttt{lean/ExactPath/}, the graph statements can be located in the following modules.
+\begin{center}\small
+\begin{tabular}{cl}
+Theorem & Lean module or declaration family\\\hline
+1 & \texttt{OrdinarySixSites} (positive lengths)\\
+2 & \texttt{ManyConnectorTheorem}\\
+3 & \texttt{EvenInsertionHistory} (complete histories)\\
+4 & \texttt{ValleyPatternTheorem}\\
+5 & \texttt{OrderedAsymptoticTheorem}
+\end{tabular}
+\end{center}
+For example, the positive-length threshold in the first module quantifies over functions on the original edge set with value one off the selected sites. Its size parameter is $\sum_e(L_e-1)$, the actual number of inserted vertices. The proof gives existence without a numerical cutoff. The supplementary scripts check finite examples separately from the Lean proofs.
+
+\paragraph{Project and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the arguments and verification code. Codex prepared and checked the manuscript. We welcome support from AI laboratories for model access and computing time to extend the proofs and their formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{cattell} R.~Cattell, \href{https://doi.org/10.1016/j.disc.2007.03.046}{Graceful labellings of paths}, \emph{Discrete Math.} \textbf{307} (2007), 3161--3176. See also \cite[Lemma 2(c)]{shan}.
+\bibitem{ollis} M.~A.~Ollis, \href{https://arxiv.org/abs/1904.07646}{Sequences in dihedral groups with distinct partial products}, \emph{Australas. J. Combin.} \textbf{78} (2020).
+\bibitem{panpa} A.~Panpa, S.~Imnang and T.~Wasuanankul, \href{https://doi.org/10.1155/jama/5826777}{Graceful labeling of spider graphs with at most five legs}, \emph{Journal of Applied Mathematics} (2025), 5826777.
+\bibitem{shan} S.~Shan and Y.~Zhong, \emph{Graceful labeling of two families of spiders}, \href{https://arxiv.org/abs/2605.14295}{arXiv:2605.14295} (2026).
+\bibitem{superdock} M.~C.~Superdock, \emph{The graceful tree conjecture: a class of graceful diameter-6 trees}, \href{https://arxiv.org/abs/1403.1564}{arXiv:1403.1564} (2014).
+\bibitem{poly} A.~Younso (project director), \emph{Polynomial thresholds for graceful leaf extensions of arbitrary trees}, \href{https://hexagonmath.org/2611.01141}{Hexagon 2611.01141} (2026).
+\bibitem{archive} Aky-lab, \href{https://github.com/Aky-lab/graceful-path-extensions/releases/tag/v1.0}{Proof notes, Lean sources and computational checks for this paper}, v1.0 (2026).
+\end{thebibliography}
+\noindent{\small Manuscript and TeX source licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\end{document}

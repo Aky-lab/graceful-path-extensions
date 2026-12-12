@@ -1,0 +1,22 @@
+import ExactPath.TipGapNineSlices10
+import ExactPath.TipGapFiniteOrderBlocks
+
+namespace ExactPath.TipGap.Finite
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+def nineTables1_0 : List (List (Fin 9)) := nineSlice1_0_0 ++ nineSlice1_0_1 ++ nineSlice1_0_2 ++ nineSlice1_0_3 ++ nineSlice1_0_4 ++ nineSlice1_0_5 ++ nineSlice1_0_6 ++ nineSlice1_0_7 ++ nineSlice1_0_8 ++ nineSlice1_0_9 ++ nineSlice1_0_10 ++ nineSlice1_0_11 ++ nineSlice1_0_12 ++ nineSlice1_0_13 ++ nineSlice1_0_14 ++ nineSlice1_0_15 ++ nineSlice1_0_16 ++ nineSlice1_0_17 ++ nineSlice1_0_18 ++ nineSlice1_0_19 ++ nineSlice1_0_20 ++ nineSlice1_0_21 ++ nineSlice1_0_22 ++ nineSlice1_0_23
+theorem nineSearch1_0 : pairTables nineCode 1 0=nineTables1_0 := by
+  rw [pairTables_insertionFilter nineCode 1 0 2 [3,4,5,6,7,8] (by decide) (by decide)]
+  have hl : ([3,4,5,6,7,8] : List (Fin 9)).permutations'.length≤30*24 := by
+    rw [six_permutations_length _ (by rfl)]
+  rw [insertionFilter_blocks nineCode 1 0 2 _ 30 24 hl]
+  simp only [nineInsertionFast_correct]
+  change ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23] : List ℕ).flatMap (fun j =>
+    nineInsertionFast 1 0 2 ((([3,4,5,6,7,8] : List (Fin 9)).permutations'.drop (30*j)).take 30)) = _
+  norm_num only [List.flatMap_cons,List.flatMap_nil,List.append_nil]
+  simp only [nineSliceSearch1_0_0, nineSliceSearch1_0_1, nineSliceSearch1_0_2, nineSliceSearch1_0_3, nineSliceSearch1_0_4, nineSliceSearch1_0_5, nineSliceSearch1_0_6, nineSliceSearch1_0_7, nineSliceSearch1_0_8, nineSliceSearch1_0_9, nineSliceSearch1_0_10, nineSliceSearch1_0_11, nineSliceSearch1_0_12, nineSliceSearch1_0_13, nineSliceSearch1_0_14, nineSliceSearch1_0_15, nineSliceSearch1_0_16, nineSliceSearch1_0_17, nineSliceSearch1_0_18, nineSliceSearch1_0_19, nineSliceSearch1_0_20, nineSliceSearch1_0_21, nineSliceSearch1_0_22, nineSliceSearch1_0_23,List.append_nil]
+  simp only [nineTables1_0,List.append_assoc]
+
+end ExactPath.TipGap.Finite

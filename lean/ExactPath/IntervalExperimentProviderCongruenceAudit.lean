@@ -1,0 +1,5 @@
+import ExactPath.IntervalExperimentProviderCongruence
+
+#print axioms ExactPath.IntervalExperiment.Kernel.fastWitnessCheck_congr_lt
+#print axioms ExactPath.IntervalExperiment.Kernel.FastWitnessTree.checkAll_congr_lt
+#print axioms ExactPath.IntervalExperiment.Kernel.shiftRectangle_congr_at

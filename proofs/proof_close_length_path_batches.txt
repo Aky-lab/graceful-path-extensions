@@ -1,0 +1,236 @@
+A uniform close-length pendant-path theorem
+
+Fix any nonempty finite tree H. There exists L0(H) such that the
+following tree is graceful: at arbitrary vertices of H attach ANY
+positive finite number of pendant paths, with arbitrary repetitions
+of attachment sites, provided their shortest length L is >=L0(H)
+and their longest length is <=201L/200. Length counts edges, i.e.
+new vertices. Both parities and all multiplicities are allowed.
+The bound does not grow with the number of paths. An alpha-labeling
+of H is not required. No literature priority claim is made.
+
+1. Path fact. For k=2a or 2a+1, an alpha-labeled path on k vertices
+has two consecutive label classes of sizes a and a (or a and a+1).
+In the odd case its endpoints belong to the larger class. In either
+case we can prescribe which band contains the designated endpoint
+and its distance v from either end of that band, provided
+0<=v<floor(k/2)/2. This deliberately conservative range avoids the
+odd path's exceptional midpoint. For even k use Ollis, Lemma 5.5.
+For odd k use Cattell's endpoint theorem (the exceptions in order
+4s+1 are labels s,3s), restated as Theorem 2.3 in the paper
+by Panpa, Imnang and Wasuanankul linked below.
+For v in this range, rank v can only be in the lower, larger band
+if it is an endpoint. Complementation selects the other band;
+reversal of each band's internal order allows measuring from
+either end. The latter replaces each difference d by k-d.
+
+2. Simultaneous insertion. Take an alpha-labeled core of order n,
+with first high label h. At its designated attachment sites write
+e=h-1-p for an old low rank p, or e=p-h for an old high rank p.
+We call e the distance to the boundary within the site's own band.
+For the paths still to insert suppose their lengths k_i range over
+an interval of width Delta and put B=11 Delta+3. A sufficient
+condition at every attachment is
+        e >= B,           e+B < floor(min_i k_i/2)/2.           (1)
+
+Order the m paths as follows. Group by length parity and old side
+of the attachment site. Pair within each of these four groups,
+leaving at most four singles. Put pairs first and singles last.
+Order the pairs so every prefix of complete pairs has sum within
+2 Delta of its expectation based on the paired mean length: when
+above the mean choose a pair with nonpositive discrepancy, when
+below choose a nonnegative one. Pair discrepancies sum to zero,
+and their magnitudes are <=2 Delta. If mu is the overall mean,
+switching to mu for any prefix of complete pairs costs <=4 Delta,
+since the total deviation of the paired group from mu is the
+negative of that of the at most four singles. A prefix ending
+midpair costs at most another Delta. In the singles suffix apply
+the bound from the other end. Thus with S_j=sum_(i<=j) k_i,
+S_0=0 and K=S_m,
+                        |S_j-j mu| <= 7 Delta.                 (2)
+If there are no pairs this follows directly from m<=4.
+
+Give packet i (one of the paths) two bands. On odd steps put its
+root on the side FAR from its old parent, and on even steps on the
+NEAR side. For odd order put the larger band on the root side.
+Write A_i,B_i for the TOTAL left and right widths through step i.
+A same-group pair has zero net imbalance since the orientations
+alternate; the final singles give at most four. Consequently for
+either W_i=A_i or W_i=B_i,
+              |W_i-i mu/2| <= (7 Delta+4)/2.                  (3)
+
+At the original gap h, place left bands in increasing packet order
+and right bands in decreasing packet order. Raise old high labels
+by K. Internal core lengths become K+1 through K+n-1. Packet i
+has all subsequent packets in its own gap; its internal lengths
+are K-S_i+1 through K-S_(i-1)-1, since every internal edge crosses
+the gap. Thus the m vacant colors are precisely K-S_b for
+b=0,...,m-1. The ranks partition the full required interval.
+
+Assign the bridge for odd packet i=2j-1 color K-S_(j-1), and
+the bridge for even packet i=2j color K-S_(m-j). This alternates
+taking the largest and smallest remaining vacancy. For the odd
+packet, measure the root's position v from the OUTSIDE end of its
+far band. Its distance to the parent is e+K-W_(2j-2)-v, where W
+counts widths on the far side. Use
+                         v=e+S_(j-1)-W_(2j-2).
+For the even packet measure v from the INSIDE end of its near
+band. The distance to the parent is e+W_(2j)-v, where W counts
+near-side widths. Use
+                         v=e+W_(2j)-(K-S_(m-j)).
+These formulas apply on either side by reversing the order.
+By (2),(3), in each case |v-e|<=10.5 Delta+2<=B. Condition
+(1) and the path fact permit the required endpoint, and the
+assigned bridge length is exact. All edges and all ranks have
+now been accounted for once. No claim about the partial layouts
+being graceful is needed here.
+
+3. Preparing an arbitrary core. Use one actual target path as
+preparation; let its length be k*. At its site choose a fixed
+stub length d of the same parity as k* large enough that H plus
+this stub has an alpha-labeling. Kotzig's eventual subdivision
+theorem applied to a new leaf edge gives either parity. Let C
+bound 1, d, and all such seed orders over the finitely many
+choices of site and parity. Choose L>=200(C+1) and Delta<=L/200,
+using the range of the entire family. Then L>=100(Delta+C+1).
+If no other paths remain, the same preparation alone suffices.
+
+An even extension of 2u vertices at a site of outward offset
+x<u preserves alpha, adds u to both band widths and to all OLD
+outward offsets, and gives the free tip outward offset x in the
+same class. Here outward means old rank for a low site, and
+old maximum minus rank for a high site. For a low site insert
+the core as a consecutive interval after the lower half of a
+2u-vertex alpha path whose joining high endpoint has local
+rank u+x and whose other endpoint has rank x (Ollis 5.5).
+Its joining edge has length equal to the old core order. For
+a high site complement. This proves the stated offsets.
+
+Put p=B+C+1. Add 2p vertices to the stub tip, invert both bands,
+then append 2q more vertices at that new tip, where
+                   2q=k*-d-2p.
+The outward offset at the last base after inversion is at most
+p+C; q>p+C follows from L>=100(Delta+C+1). The old sites of H
+had outward offsets between p and p+C after the first extension.
+These become INWARD offsets on inversion and stay unchanged on
+the final extension, as both outward offsets and widths increase
+by q. The first path now has exactly its prescribed length.
+All original sites have inward offsets e between p and p+C.
+In particular e>=B, while e+B<=2B+2C+1 is strictly less than
+floor(L/2)/2. This verifies (1) for all other paths at once.
+This completes the argument.
+
+Two refinements. The distinguished first path has no upper length
+bound in this argument. The spread Delta is needed only among
+the other paths, provided the distinguished path is itself long
+enough for the two preparatory extensions. For a spider there
+is an entirely explicit sufficient bound, L>=88 Delta+26.
+Use any one leg as the initial alpha path with the spider center
+as its specified endpoint. Choose its within-band inward offset
+to be B=11 Delta+3 by the endpoint theorem and band inversion.
+The excluded midpoint is avoided since floor(L/2)>4B. The same
+inequality gives e+B=2B<floor(L/2)/2 at the center for all the
+other legs, so section 2 applies directly, with no Kotzig seed.
+
+References used for path inputs:
+https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p035.pdf (Lemma 5.5)
+https://doi.org/10.1016/j.disc.2007.03.046 (Cattell)
+https://doi.org/10.1155/jama/5826777 (Theorem 2.3 restates Cattell)
+https://arxiv.org/html/1403.1564v1 (Theorem 2.74, Kotzig).
+
+Verification. verify_close_length_path_batches.py constructs whole
+ranked trees and compares the exact edge multiset with 1,...,m.
+It includes mixed parities, both attachment sides, repeated sites,
+and a first path of length 25 used to prepare a three-leg spider
+with initial leg lengths two. Ninety-one full cases and 100
+larger interval/bridge checks passed. The latter verify block
+arithmetic, not individual path realizations.
+Allowing fixed trees at the distant ends of the paths
+
+Fix a central tree H and a finite catalogue of nonempty rooted
+trees. Make any positive finite number of disjoint copies from
+the catalogue, and join the root of each copy to any vertex of H
+by its own path. There are constants epsilon>0 and L0 for these
+fixed data such that the result is graceful whenever all joining
+lengths are in [L,(1+epsilon)L], L>=L0. Counts of copies of each
+type need not be bounded. In particular this permits replacing
+arbitrarily many designated edges around a central component by
+long paths of comparable lengths, even when their far ends are
+internal vertices. The following details supplement the simultaneous
+insertion proof. Constants in O(.) here are uniform in the number
+of copies. We do not assert the numerical 1/200 ratio for arbitrary
+catalogues.
+
+For each rooted copy B and each parity choose a sufficiently long
+fixed stub at its root toward H to make an alpha seed (Kotzig).
+If h is the number of its vertices in the tip class and x is the
+outward offset of its tip, set y=h-1-x. For a remaining path of
+2n new vertices form two even pendant extensions at that tip:
+append 2p, invert bands, append 2q, with p+q=n. The final tip
+is in the old tip class, with outward offset p+y and class size
+h+n. Indeed the first tip's outward offset is x, inversion changes
+it to p+y, and the second tip preserves that offset. Given
+                     h <= v < (n+y)/2
+we can set p=v-y and q=n-p, since p>x and q>p+y. Complementation
+and band inversion then put the root in either band at distance v
+from either end. All local labels and the entire packet meet the
+alpha conditions. No hypothesis on the original copy B is necessary.
+
+For each ordinary copy use a stub of parity making the remaining
+connector, after one joining edge, an even number 2n of vertices.
+Its two-band packet has order k_i=length_i+|B|-1 independently
+of stub size. Its port band width is h+n, with difference from
+k_i/2 bounded by a constant C of the catalogue. That signed
+difference is fixed by type and parity. Thus the required packet
+orders have range D<=Delta+C', for a fixed C' where Delta is
+the range of connector lengths. Group paths by catalogue entry,
+length parity and parent side before forming pairs. If there are
+s types there are at most G=4s unpaired packets. An entire pair
+has exactly zero band imbalance, since the entry band switches
+sides and its width minus the other width is constant by type
+and parity. Hence the cumulative band imbalance is bounded by
+2C(G+1). As before the complete-pair discrepancies can be kept
+within 2D of their own mean, and the passage to the overall mean
+costs at most GD. Every prefix error is at most (G+3)D. In the
+two formulas for v in the main proof one therefore has
+              |v-e| <= 1.5(G+3)D + C(G+1) <= E,
+where E may be chosen as the ceiling of the middle expression.
+These bounds also cover a family with no complete pairs.
+
+Prepare the central alpha core using ONE distinguished connector
+and its entire outer copy. Take fixed alpha stubs on both sides,
+choosing their parities to leave odd length 2n0+1 between tips;
+take the maximum fixed seed size and stub length over all finite
+possibilities as C0 (enlarge C0 to bound C,C',1). At the central
+stub tip append 2p0 vertices with p0=E+2C0+2 and invert bands.
+The original central sites now have inward offsets p0+O(C0),
+in [p0,p0+C0]; the central free tip has outward offset
+s=p0+y0, 0<=y0<C0. Complete the distinguished connector by
+using the outer copy's two-extension construction above with
+n=n0-p0 and v=s, then raising the central core into the outer
+copy's gap. More explicitly, complement the central order to
+put the free tip at low rank s. Put the wing tip at high rank
+b+s where b is its low width. Shift the central order up by b,
+and raise all wing highs by the central order I. The bridge has
+length I; the central tree supplies 1,...,I-1, and the wing
+differences increase by I. The result is alpha and every old
+central site's inward offset stays the same. This uses exactly
+the prescribed distinguished connector. The conditions are met
+if n0-p0>2s, and the fixed stub sizes are already bounded.
+If there are no remaining packets this completes the target.
+
+For all remaining copies we now have v>=p0-E>=C0 and
+v<=p0+C0+E<=2E+3C0+2. The lower endpoint condition h<=v is
+automatic. The upper one is automatic if n>2(2E+3C0+2).
+Each n=(length_i-1-stub_i)/2, and the distinguished n0 is
+half of length_1 less a fixed sum of stubs and one. Since
+E<=c1*Delta+c2 with fixed c1,c2, all these strict inequalities
+and n0-p0>2s hold whenever L>=c3*Delta+c4, for finite constants
+depending only on H and the catalogue. Taking epsilon<1/(2c3)
+and L>=2c4 suffices. The actual nested-band labeling and
+the verification of the full palette are those of section 2.
+verify_decorated_close_connectors.py checks eight completely
+assembled labeled trees with unequal packet orders and branching
+outer pieces, under all eight left/right assignments of three
+attachment vertices. These finite checks are separate from the
+uniform proof.

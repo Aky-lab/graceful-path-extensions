@@ -1,0 +1,145 @@
+A sufficiently long alpha connector between two arbitrary rooted trees
+=====================================================================
+
+Checked statement
+-----------------
+
+Let G,H be arbitrary finite trees with prescribed vertices r,w. Keep
+both trees disjoint and join r to w by a path with k internal vertices
+(and therefore k+1 edges). For every sufficiently large k, the resulting
+literal graph has an alpha labeling. Both parities of k are covered.
+
+Formal entry point: ExactPath.alpha_connector_eventually in
+OneEdgeSubdivisionTheorem.lean. The graph is connectorGraph G H r w k,
+with old vertices tagged by their original component and all k new
+vertices retained as distinct Fin k positions. No gracefulness or alpha
+hypothesis is imposed on G or H.
+
+The proof uses the independently proved arbitrary-tree pendant seed
+from RootedTailTheorem.lean, not Kotzig's theorem as an input. The
+numeric path lemmas are finite permutation proofs, not providers.
+
+1. Matching two alpha graphs
+---------------------------
+
+Initially suppose G and H are alpha graphs, with cuts a,b and marked
+low ranks x,y. Each marked vertex can be made low by complementing
+its own graph if necessary. Let
+
+  s=a+b,  t=b+x+1,  p=a+y+1.
+
+Append an even path of 2t new vertices to G at r, using the alpha
+path with first rank t+x and last rank x, then invert both bands.
+The new tip rank is a+t-1-x=s, its cut is a+t, and its tip is low.
+Similarly append 2p vertices to H at w and invert bands. Its new
+tip rank is b+p-1-y=s, its cut is b+p, and its tip is also low.
+These facts are literal label equalities from exists_amplified_pendant.
+
+Choose any q>s. Append another even path of 2q new vertices to the
+second tip, without inverting bands. The new far tip retains the
+low rank s. Flatten the two successive right tails. The second graph
+is now H with a pendant path of 2p+2q vertices.
+
+For any alpha graph with cut c, band inversion followed by full
+complementation sends a low rank z to a high rank whose offset above
+the new cut is exactly z:
+
+  new rank = n-(c-1-z) = (n+1-c)+z.
+
+Apply these two transformations to the second extended graph. Its
+far tip now has high-side offset s. Block-join the first graph's
+low tip of rank s to this high tip. The explicit block-join theorem
+therefore supplies an alpha labeling of the actual joined graph.
+
+The path between the original roots has
+
+  2t+2p+2q internal vertices, and 2t+2p+2q+1 edges.
+
+As q runs through all integers greater than s, this realizes every
+even internal-vertex count at least
+
+  2t+2p+2(s+1) = 4a+4b+2x+2y+6.
+
+This is alpha_join_pendants_even_eventually. The isomorphism
+pendantJoinConnectorIso keeps all old vertices, puts the first tail
+first, and reverses the second tail. It converts the joined-tail graph
+to the same connectorGraph for each total internal-vertex count.
+
+2. The other parity
+-------------------
+
+Start again with the first mark low, of rank x. Choose t0=2x+1.
+On 2t0+1=4x+3 new vertices, the odd endpoint construction has first
+rank t0+x and last rank 2t0-x. Block-join this path to the first graph
+and complement the whole result. Its new far tip is low and has
+rank exactly x. Thus an odd fixed prefix has been attached to G.
+
+Apply section 1 to this extended first graph and the second graph.
+It supplies every sufficiently large even number of further internal
+vertices. Absorb the fixed odd prefix into the connector. The total
+internal count is odd, and every sufficiently large odd count is
+obtained. Taking the maximum of the two thresholds covers all k.
+
+The exact odd-tip equality is proved by
+exists_rank_preserving_odd_pendant. connectorAbsorbLeftIso performs
+the literal vertex transport; no extra vertices or branches remain.
+The all-parity statement for two alpha cores is
+alpha_connector_eventually_of_alpha.
+
+3. Arbitrary finite trees
+-------------------------
+
+For arbitrary G,H, the proved rooted pendant theorem supplies one
+positive alpha-labeled tail at each root, of fixed lengths l,j.
+Apply section 2 to these two alpha extensions, connecting their far
+tips. Finally absorb both fixed tails into the connecting path.
+The internal count increases by exactly l+j, independent of the
+variable connector length. Hence every sufficiently large original
+connector count is alpha labelable.
+
+The left absorption is connectorAbsorbLeftIso. Right absorption is
+obtained by connectorSwapIso, left absorption, and another swap.
+This graph is exactly the two original trees joined by one path.
+These transports and the final theorem are kernel-checked.
+
+Relation to a fixed original edge
+--------------------------------
+
+Deleting an edge r--w from a tree leaves two finite tree components,
+rooted respectively at r,w. Joining them by a path with k internal
+vertices is exactly replacing the original edge with a path of k+1
+edges. Thus the connector theorem supplies the labeling construction
+needed for the complete fixed-edge subdivision theorem, with no
+parity qualification.
+
+The original-edge bridge is now proved in EdgeSubdivisionGraph.lean.
+Let D be G with the exact unordered edge {r,w} deleted. Every vertex
+is reachable in D from r or w: induction on an old G-walk preserves
+one side across an undeleted edge, while crossing the deleted edge
+lands directly at an endpoint. The two sides are disjoint because
+every edge of a tree is a bridge. Mathlib's connected-component
+induced graphs are connected and inherit acyclicity from G.
+
+The equivalence from these two actual component vertex types to the
+original vertex type extends by the identity on all k new positions.
+edgeSubdivisionIso verifies every adjacency, including k=0. Applying
+the connector theorem through it proves the complete fixed-edge result:
+
+  ExactPath.alpha_subdivideEdge_eventually
+
+in KotzigSubdivision.lean. For every finite tree G and actual edge
+r--w, it states that subdivideEdge G r w k is alpha for every k above
+one threshold, with no parity condition. The parameter k is exactly
+the number of inserted vertices, not the number of replacement edges.
+The graceful corollary is graceful_subdivideEdge_eventually.
+
+Validation (2026-11-04)
+-----------------------
+
+OneEdgeSubdivisionLabeling.lean, OneEdgeSubdivisionTheorem.lean, and
+KotzigSubdivision.lean build under Lean 4.30.0 with no warnings. The
+full Kotzig import build passes 3,006 jobs. The final alpha theorem,
+its graceful corollary, and edgeSubdivisionIso depend only on propext,
+Classical.choice, and Quot.sound. This proof introduces no custom axiom,
+sorry, supplied existence provider, native_decide, or external search
+certificate.

@@ -1,0 +1,174 @@
+An unconditional alpha seed on one pendant path
+================================================
+
+Statement proved. For every finite tree G and prescribed vertex r, some
+positive pendant extension of G at r has an alpha labeling. Moreover, every
+sufficiently long pendant extension at r has an alpha labeling, with no
+parity restriction. The original core need not be graceful or alpha.
+
+Formal entry points: ExactPath.exists_alpha_tail_seed and
+ExactPath.alpha_pendant_eventually in RootedTailTheorem.lean. The central
+leaf step is ExactPath.exists_alpha_tail_after_leaf in LeafTailSeed.lean.
+All witnesses label actual finite graphs; there is no supplied existence
+provider, axiom for Kotzig's theorem, or finite-search oracle.
+
+Convention. An alpha labeling of an n-edge tree is a bijection onto
+0,...,n, together with a cut a: every edge crosses from [0,a-1] to [a,n],
+and edge differences are a bijection onto 1,...,n. A pendant extension
+by l vertices adds l edges, starting at the prescribed old vertex.
+
+1. Elementary finite constructions
+----------------------------------
+
+The block join inserts an n-edge alpha graph, with low marked rank x,
+into the gap below the cut b of a second alpha graph whose marked rank
+is b+x. Old inner ranks increase by b. Outer low ranks stay unchanged;
+outer high ranks increase by n+1. Join the marked vertices. Inner edge
+lengths stay 1,...,n; the join length is n+1; outer lengths increase by
+n+1. Thus the result is alpha, with cut equal to the sum of the cuts.
+The graph and both label equivalences are constructed in BlockJoin.lean.
+
+Band inversion replaces a low rank z by a-1-z and a high rank z by
+a+n-z. It preserves the cut and replaces every edge difference d by
+n+1-d. Full complementation replaces z by n-z and exchanges the two
+sides. Both are proved for literal graph labelings.
+
+The path endpoint constructions are proved by finite permutation
+identities in PathOrders*.lean. In particular:
+
+* On 2t vertices, when 0<=y<t, there is an alpha path with cut t,
+  first rank t+y, and last rank y.
+* On 2t+1 vertices, when 2y<t, there is an alpha path with cut t,
+  first rank t+y, and last rank 2t-y.
+
+A stronger first-pair construction is proved in TwoPointPath*.lean:
+for every x and p>=4x+4 there is an alpha path on positions 0,...,2p
+with cut p and ranks
+
+  g(0)=p+x,  g(1)=p-1,  g(2p)=2p-x.
+
+This is not an existence assumption. In independent class indices it
+is the order f(0)=x, f(1)=0, f(2p)=p-x. For x=2k>0 a seed of width
+3k has odd-position indices 0,...,3k-1 and even-position indices
+
+  2k, 0,...,k-1, k+1,...,2k-1, 2k+1,...,3k, k.
+
+For x=2k+1, an even-order seed of class width 3k+3 uses the two
+interval rotations frontCycle(2k+1) and backCycle(k+1,3k+2).
+An odd endpoint path converts it to odd order. Joining an even
+endpoint path extends any seed to every p>=4x+4. The source proves
+that the row orders and consecutive sums are permutations, rather
+than merely checking examples. Reflection followed by complementation
+converts these class indices to the displayed ordinary ranks.
+
+2. The leaf-plus-tail operation
+------------------------------
+
+Suppose an alpha graph F has cut a, and vertices u,r have low ranks
+x,y. Put p=2x+y+1, and suppose the special path above is available.
+Block-join F at u to position 0 of that path. Delete the path's edge
+0--1, and insert the edge r--(2p). The deleted and inserted lengths
+are exactly the same:
+
+  deleted: (p+x+n+1)-(p-1) = n+x+2,
+  inserted: (2p-x+n+1)-(p+y) = n+x+2.
+
+Both inserted endpoints lie on opposite sides of the new cut p+a.
+Vertex labels are unchanged. Thus this edge exchange preserves the
+bijection of edge lengths and the alpha property. Its graph is F
+with a new leaf (position 0) at u and a new tail of 2p vertices at r,
+whose far tip is position 1. This is AlphaLabeling.leafTail.
+
+The finite edge equivalence is an actual swap of the deleted and
+inserted unordered edges (EdgeExchange.lean). LeafTailBridge.lean
+checks all adjacencies and constructs the new labeling.
+
+3. Making the required special path large enough
+------------------------------------------------
+
+Let F already consist of the core G and a positive tail at its root.
+The chosen new leaf attaches at any prescribed old core vertex u.
+First make u and the far tail tip both low. If they are on the same
+side, complement if necessary and append an even endpoint path,
+then invert bands. If they are opposite, append a sufficiently long
+odd endpoint path and complement. TailParity.lean proves this for
+both cases and preserves the original core literally.
+
+Write a for the resulting cut, X for the low rank of u, and y for
+the low rank of the far tip. Set x=a-1-X and choose
+
+  t=4x+y+4.
+
+Append an even path with 2t new vertices at the tip, then invert
+bands. The old marked rank is now x, the far tip rank is
+Y=a+t-1-y, and the cut is a+t. Set p=2x+Y+1. Then p>=4x+4,
+so the proved first-pair construction applies. Apply the operation
+in section 2. The core gains exactly the requested leaf at u.
+
+The remaining graph is a single longer pendant tail at the same
+original root, not an arbitrary tree with extra leaves. Its literal
+isomorphism is LeafTailTransport.leafTailPendantIso: keep all old core
+vertices, place old tail positions first, send new position 0 to the
+new core leaf, and send each new position j>=1 to tail position
+L+2p-j. TailConcatenation.lean likewise flattens successive appended
+segments while preserving the core and far tip.
+
+4. Induction and all sufficiently large lengths
+-----------------------------------------------
+
+Every finite rooted tree is generated from a singleton by attaching
+leaves away from its fixed root. RootedTreeInduction.lean proves this
+using a degree-one vertex different from the root and deleting that
+vertex. A singleton has a positive alpha pendant seed (a single edge).
+Section 3 is the induction step. Root-preserving graph isomorphisms
+transport the seed, so no special original vertex numbering is used.
+
+Finally, from an n-edge alpha seed, a block join appends every path
+of k>=4n+3 new vertices. The even and odd endpoint formulas above
+cover both parities, after complementation if needed. Concatenating
+this new segment with the original positive tail proves the eventual
+statement for the original core and root (TailExtension.lean).
+
+Source status and scope
+-----------------------
+
+Superdock, Theorem 2.74, https://arxiv.org/html/1403.1564v1, states the
+stronger theorem that subdividing any one fixed edge of any fixed tree
+sufficiently many times gives an alpha graph, for every sufficiently
+large subdivision count. No parity qualification appears there.
+Its original citation is Anton Kotzig, "On certain vertex-valuations
+of finite graphs", Utilitas Mathematica 4 (1973), 261-290
+(MR0384616; Zbl 0277.05102). The publisher's volume index is
+https://combinatorialpress.com/um/vol4/ . The often-repeated page range
+67-73 is not the publisher's range for this paper.
+
+The original complete proof was not retrieved from legitimate online
+sources during this reconstruction. The publisher index has metadata
+but no downloadable article; the CRM preprint is Rapport CRM 236
+(1972), but no official online scan was found. Van Bussel's thesis,
+section 3.1, independently states the all-large-count, no-parity
+version, but does not reproduce Kotzig's proof. Barrientos and Minion
+(2016), page 130, cite Kotzig's Lemma 8 for the different result of
+appending a sufficiently long path to an already alpha graph:
+https://www.ejgta.org/index.php/ejgta/article/viewFile/132/pdf_31 .
+
+The proof above is a self-contained reconstruction of the pendant
+case actually needed for the seed dependency. It does not identify
+an arbitrary internal edge subdivision with a pendant extension.
+The stronger arbitrary-edge theorem additionally requires joining
+two arbitrary rooted components by one long connector. That step is
+separately proved in OneEdgeSubdivisionTheorem.lean, and the literal
+original-edge bridge and full theorem are proved in EdgeSubdivisionGraph
+and KotzigSubdivision. See proof_long_alpha_connector.txt. Neither
+step is silently assumed by this pendant-seed argument.
+
+Validation (2026-11-04)
+-----------------------
+
+The owned modules EdgeExchange, LeafTailBridge, LeafTailTransport,
+and LeafTailSeed build under Lean 4.30.0 without warnings. The audit
+of exists_alpha_tail_after_leaf and its graph/edge-swap constructors
+lists only propext, Classical.choice, and Quot.sound. There is no
+sorry, custom axiom, or native_decide in these modules. The separate
+RootedTailTheorem entry points also build, as checked by the assembly
+worker. No repository publication was performed here.

@@ -1,0 +1,77 @@
+Joining a graceful core and an alpha-labeled core at prescribed vertices
+
+Let A be a gracefully labeled tree on a vertices, marked at r. Let B
+have an alpha-labeling and a marked vertex w; let b be the size of
+the color class of w. For B a singleton take b=1. Join r,w by a path
+of L edges with new internal vertices. The following explicit bound
+suffices for a graceful labeling:
+
+             C=max(a,b,2),             L>=14C+24.
+
+In particular the bound is independent of the size of B's OTHER
+color class. The given labeling of A is preserved up to translation
+and reflection, hence all its edge differences are unchanged.
+This is a quantitative conditional construction. Kotzig's general
+eventual alpha-labelability theorem for subdivision is reported in
+Superdock, Theorem 2.74, https://arxiv.org/html/1403.1564v1 .
+No priority or sharpness of the bound is claimed.
+
+Block joining rule. Let a graceful inner tree of order n have marked
+rank s. Let an alpha-labeled outer tree have lower band [0,p-1]
+and marked high rank p+s. Increase all its high labels by n and put
+the inner tree on [p,p+n-1] by translation. Join the two marks. The
+inner lengths are 1,...,n-1; the joining edge gives n; the outer
+lengths are its old lengths plus n. This gives a graceful labeling.
+If the inner tree is alpha and its mark low, the joined tree is
+alpha with the two low bands united. This interval construction
+and the path endpoint result used below are also given in Shan and
+Zhong, Lemma 2(c) and Theorem 2, https://arxiv.org/html/2605.14295v2 .
+
+Offset rule. For an alpha-labeled tree with marked low rank x in
+a low class of size b, put y=b-1-x. These offsets can be exchanged
+by reversing both bands internally: every difference d becomes
+m+1-d when the tree has m edges. For p>=x+1 append 2p new path
+vertices at the mark. The far end can be made low with offsets
+                   (x, y+p).
+Indeed the outer path has a bipartite graceful permutation on
+0,...,2p-1 with a high endpoint p+x (path endpoint theorem).
+Its other endpoint must be x: summing all high-minus-low differences,
+each rank occurs twice with its side's sign except the two endpoints
+which occur once. The endpoint difference must therefore be p.
+Apply the block joining rule with this path outermost. The new low
+class has p+b members and the far endpoint still has rank x.
+
+Now suppose the inner marked component has a chosen rank s>=b.
+Complement B if necessary to make w low, with offsets x,y. Use the
+offset rule with p=s-y, valid since s>=b implies p>=x+1. The
+result has far endpoint offsets (x,s). Exchange them. Applying
+the rule again with any q>=s+1 retains low rank s at the far end.
+To join the inner component, reverse the numbering WITHIN each
+band, then complement the full labeling. A low rank s before
+these operations becomes high rank (size of new low class)+s.
+The block joining rule now applies. This realizes every connector
+length 2p+2q+1 with q>=s+1, keeping the inner component's lengths.
+
+Preparing a sufficiently large s for arbitrary A and either parity.
+Choose h in [2C+2,2C+5] with L-h odd, and when h is odd choose it
+congruent to 3 mod 4. Such an h exists among four consecutive
+integers. Extend A by an h-vertex pendant path from r, using this
+path as the outer alpha block in the joining rule. Specifically
+let p0=floor(h/2); the required high endpoint p0+f(r) is available
+because 0<=f(r)<=a-1<p0, and h is not 1 mod 4. For odd h the
+majority endpoint class is high when this value exceeds p0; at
+equality complement if necessary. For even h the classes are equal.
+Mark the far end of the resulting component A'. It has n=a+h
+vertices and a graceful labeling; complement to give the mark a
+rank s>=floor(n/2)>=b. We also have s<=3C+4.
+
+Use the preceding two path blocks on B. The required value
+q=(L-h-1)/2-p is integral. Since h<=2C+5, p<=s and s<=3C+4,
+we have h+1+2p+2(s+1)<=14C+24, so q>=s+1. The added segments
+and the final bridge have total length h+2p+2q+1=L. All the
+original vertices and precisely L-1 new internal vertices occur.
+This proves the bound. If the given A and r already supply s>=b
+the preparation can be omitted for an odd connector.
+
+The construction requires a long unbranched path between the cores.
+It does not show that a smallest counterexample has such a path.

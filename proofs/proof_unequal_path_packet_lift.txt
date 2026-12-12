@@ -1,0 +1,178 @@
+Robust lifting from a smaller graceful tree to unequal path pieces
+
+Theorem. Fix a graceful labeling g of an n-vertex tree Q. Replace
+each vertex v by a path on k_v vertices. For each old edge connect
+either prescribed endpoint of one path to either prescribed endpoint
+of the other. The same endpoint may be used many times. Put
+  a=floor(min k_v/2), D=ceil((max k_v-min k_v+1)/2).
+If a>=8n(2n+1)D+16 then the result has a graceful labeling.
+The case n=1 is immediate. No optimality of the bound is claimed.
+
+Construction. Use 2n consecutive blocks numbered 0,...,2n-1. The
+two blocks for v have indices 2g(v) and 2n-1-2g(v). Give the actual
+vertices bits that alternate on internal path edges and stay equal
+on connecting edges. These bits exist since the target is a tree.
+Put bit zero in the even block, bit one in the odd. The block widths
+are their class sizes, hence in [a,a+D], and are already fixed before
+any internal labeling is chosen. Use an alpha-labeling on each path
+with its two classes in these two blocks in their local rank orders.
+This permits either orientation of the classes by complementation.
+
+Write E_i for the starting rank of block i, i.e. the sum of the
+preceding widths. All pairs of blocks are nested. A packet of size k
+with internal gap G (the sum of sizes of all packets inside its
+pair of blocks) uses internal lengths [G+1,G+k-1]. Therefore the
+missing lengths are P_1,...,P_(n-1), where P_d is the sum of the
+sizes of the d innermost packets. The quotient edge uv is assigned
+P_d for d=|g(v)-g(u)|. These are exactly the required vacancies.
+
+Root Q anywhere. Suppose the port of a parent lies at within-block
+rank t in block i, and the entry port of its child must lie in j.
+The blocks have the same parity and |j-i|=2d. Put
+           t_child = t + E_i-E_j + sign(j-i) P_d.
+This gives exactly the desired length if the rank is available.
+Both P_d and |E_j-E_i| are sums of 2d block widths, so
+                   |t_child-t| <= 2nD.
+No estimate accumulates over edges outside the root-to-port path.
+
+Each path permits the following propagation from an entry endpoint.
+For even size the other endpoint is in the opposite band at the
+same within-band index. For odd size both endpoints are in the
+larger band and their within-band indices sum to width minus one.
+For example, to see the latter identity with the larger band low,
+sum the high-minus-low differences over all edges: each high rank
+occurs twice, each low rank twice except for the two endpoints,
+and the sum must be 1+...+(k-1). Substitution yields the sum
+(k-1)/2 for the endpoints. The even identity is obtained the same
+way or from Ollis, Lemma 5.5. Cattell's endpoint theorem guarantees
+every within-band endpoint index in the specified endpoint class,
+except its midpoint for k=1 mod 4. For the index shared by the
+two numerical bands under class interchange use complementation
+if necessary. See doi:10.1016/j.disc.2007.03.046 and Theorem 2.3
+of doi:10.1155/jama/5826777; the even case is also at
+https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p035.pdf .
+
+Choose one root endpoint at R=floor(a/4). Define the margin of a
+rank t in a block of width w to be min(t,w-1-t), also defined
+algebraically for out-of-range trial ranks. Both endpoints of a
+realized path have precisely the same margin (widths are equal
+in the even case). Across a bridge the trial margin changes by at
+most (2n+1)D, since t changes by at most 2nD and widths differ by
+at most D. Along any root-to-vertex path all trial margins are
+therefore in [R-n(2n+1)D,R+n(2n+1)D]. The stated size assumption
+places this interval strictly above zero and below (a-1)/2.
+Every trial rank is consequently feasible and avoids the excluded
+midpoint. Choose the child order and continue. This realizes all
+ports on reused or distinct endpoints; no unverified choice at a
+second endpoint is required. The rank blocks and length intervals
+already account for the entire vertex and edge palettes.
+
+Exact test without the size inequality (for this prescribed block
+scheme). Start from an unspecified integer R in the root endpoint
+band. All port indices are affine functions of R of slope +1 or
+-1 by the bridge recurrence and the endpoint identities. Intersect
+the constraints 0<=t<width and remove solutions giving the forbidden
+midpoint at any odd path of order 1 mod 4. A remaining integer is
+necessary and sufficient for this scheme with the specified g,
+because at each child only the entry endpoint is prescribed; the
+other then has exactly its forced index. This test does not assert
+necessity for other layouts. Applicable for k_v>=2.
+
+Subdivision consequence. Let H have m>=2 edges. Choose an edge e
+for which Q=H/e is graceful. Replace every edge of H by a path of
+prescribed length L_i. The path replacing e is one packet including
+both old ends (size L_e+1). Orient every other edge outwards from
+this central pair. Its packet consists of its whole path except
+the old endpoint nearer e, with size L_i. It meets the parent by
+one edge and every outgoing attachment uses a packet endpoint.
+The quotient is exactly H/e. Thus the displayed finite inequality
+on these m sizes certifies gracefulness. This condition is automatic
+for the quotient of a hypothetical *smallest* counterexample by
+minimality; the size inequality on the packets is still required.
+In particular such a counterexample cannot be a sufficiently long,
+sufficiently close-length subdivision of any fixed skeleton. This
+does not establish gracefulness for arbitrary skeletons at their
+original lengths.
+
+verify_unequal_path_packet_lift.py checks all actual ranks and edge
+lengths in 64 mixed/equal packet examples and independently checks
+the gap and bridge intervals on branching quotient examples of
+orders 2 through 44. The general argument is the rank recurrence
+and bounded margin proof above.
+A boundary test without first prescribing a graceful quotient labeling
+
+For a fixed quotient tree on n nodes, fix which path endpoints its
+links use. Prescribe path orders 2a+d_v with integers d_v fixed and
+let a grow. Consider ALL nested complementary two-band constructions
+using alpha paths: permute the packet pairs arbitrarily, choose which
+side contains each marked endpoint, and assign any bijection of the
+n-1 vacant lengths to the n-1 connecting edges. No requirement of
+equal block-index parity is imposed in this statement. For each such
+scheme, and therefore for their finite union, either every sufficiently
+large integer a works or none does. There is a finite exact test.
+
+Write w_i=a+b_i for the actual widths and U_i=sum_(t<i)b_t. A
+vacancy indexed by d is 2ad+V_d, where V_d sums the d innermost
+order corrections. For a bridge from block i to block j the forced
+within-band coordinate transforms as
+ r_j = r_i + (i-j+sign(j-i)*2d)*a + U_i-U_j+sign(j-i)*V_d.
+Within a packet, changing to its second endpoint either keeps r or
+replaces it by a+b_i-1-r (the latter for odd order).
+Consequently every entry coordinate has form sR+ha+c with s=+/-1
+and h,c fixed integers. Bound it between 0 and a+b_i-1; also
+exclude its midpoint for an odd path when this midpoint is integral.
+These are exact conditions by the endpoint theorem, since a child
+has just one previously imposed connection and any other used port
+is the same or opposite endpoint. This covers even non-graceful
+orders of the quotient ranks used in the usual sufficient scheme.
+
+Proof of eventual decision. The admissible R before excluding
+midpoints is an integer interval: its lower bound is the maximum
+of finitely many integer-affine functions of a and its upper
+bound the minimum of such functions. Both eventually equal one
+of their constituent lines. If their difference tends to minus
+infinity there is no solution. If it tends to plus infinity there
+are eventually more than n possible roots and at most n forbidden
+values. If it is eventually constant and nonnegative, choose the
+eventual lower bound itself. Every propagated rank is then
+integer-affine in a; twice that rank equals a+b_i-1 for at most
+one a, by parity of slopes. An eventually negative constant gives
+no solution. This is an effective arithmetic decision for any fixed
+layout and fixed offsets; taking a finite union preserves it.
+
+One can check only two limiting choices for the root rank. Write
+R=t*a+c0 with t=0 or 1. Propagate each slope and intercept by the
+displayed rule. Require that every slope be either 0 or 1 and that
+its intercept be >=0 for slope 0 or <=b_i-1 for slope 1. These
+are integer half-lines in c0. A feasible c0 works eventually,
+including the midpoint exclusion. Conversely in the growing-width
+case the eventual lower bound has slope 0 and upper bound slope 1,
+since the root rank is in [0,a+O(1)]. In the constant-width case
+the lower bound has slope 0 or 1 for the same reason whenever
+eventually feasible. In either case choose that lower bound;
+even in the growing-width case it meets at most finitely many
+midpoint exceptions. Thus these two tests suffice.
+
+Interior necessity. Let all 2n widths lie in [a,a+D]. If every
+bridge port has margin greater than (2n+1)D/2, the difference
+between its two within-band ranks has magnitude <a-2nD. Starting
+coordinates and required colors differ from the equal-width model
+by prefix and suffix corrections; the difference of those two
+nonnegative correction sums has absolute value <=2nD. Therefore
+a bridge realizing P_d must connect block indices exactly 2d apart
+(any different multiple of a differs by >=a). Both indices have
+the same parity, so numbering a packet by half its even block
+index necessarily gives a graceful labeling of the quotient.
+This reasoning uses the margin condition; it cannot be used to
+exclude all boundary solutions.
+
+Example. Use three packets on a path A-B-C of orders 2a+1,2a,2a
+with their chosen endpoints respectively in blocks 0,3,1 of six
+blocks (pairs 0/5,2/3,1/4). B uses the same endpoint for its
+two bridges. The three chosen endpoint residues are 0,a-1,a-1,
+so their actual ranks are 0,4a,2a. Both vacancies, 4a and 2a,
+are realized for every a>=1, even though the half-even-block
+numbers 0,1,2 on this path have differences 1,1. Thus a single
+extra vertex can genuinely allow a different vacancy assignment
+at the boundary. This example uses a graceful quotient shape; it
+does not establish that an arbitrary quotient admits a layout.

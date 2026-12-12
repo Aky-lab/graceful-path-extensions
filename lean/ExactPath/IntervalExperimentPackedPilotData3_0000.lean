@@ -1,0 +1,12 @@
+import ExactPath.IntervalExperimentPackedData
+
+namespace ExactPath.IntervalExperiment.Kernel.IntervalExperimentPackedPilot
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+def tree3_root : WitnessTree := (packedWitnessTree 1 1 1146889292041421868568570287793578998165665097427717727464725669012271685420784881163750838459384977163013)
+
+end
+end ExactPath.IntervalExperiment.Kernel.IntervalExperimentPackedPilot

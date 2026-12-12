@@ -1,0 +1,5 @@
+import ExactPath.SimultaneousApproximation
+#print axioms ExactPath.exists_large_simultaneous_int_approximation
+#print axioms ExactPath.exists_large_simultaneous_even_approximation
+#print axioms ExactPath.exists_common_scale_threshold
+#print axioms ExactPath.exists_large_simultaneous_even_approximation_with_margins

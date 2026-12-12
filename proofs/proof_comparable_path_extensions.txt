@@ -1,0 +1,119 @@
+Comparable pendant paths and two subdivision sites
+
+Main consequence. Fix any tree H and at most three attachment vertices,
+allowing repetitions. Add a pendant path at each, with arbitrary
+nonnegative lengths. All but finitely many length vectors give trees
+with an alpha-labeling (so they are graceful). In particular three
+equal lengths tending to infinity are allowed. We use Kotzig's
+one-edge eventual alpha-labelability theorem as stated in Superdock,
+Theorem 2.74, https://arxiv.org/html/1403.1564v1 . Applying it to
+a new leaf edge allows one sufficiently long pendant path on ANY
+fixed core to produce an alpha-labeled seed. The proof does not
+assume GTC or alpha-labelability of H.
+
+Basic operations. An alpha tree has a low interval [0,a-1] and high
+interval [a,m], every edge crossing. Inverting BOTH bands internally
+maps z to a-1-z (low) or a+m-z (high) and every old difference d
+to m+1-d. Thus the new order is still alpha. For a vertex write
+c for its class size and e for its OUTWARD offset: e=z if low and
+e=m-z if high. Band inversion exchanges e with c-1-e.
+
+At a marked site of outward offset e<p one may append a path of
+2p new vertices preserving alpha. For a low mark, use an alternating
+graceful permutation on 2p entries with high endpoint p+e and
+low endpoint e. Put its low half below the old tree, translate old
+ranks by p, and raise the new high half by m+1. The join to the
+high endpoint supplies m+1, and internal path differences supply
+m+2,...,m+2p. For a high mark use the complement construction.
+This is the even path endpoint lemma (Ollis, Lemma 5.5,
+https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p035.pdf). In BOTH
+cases each color class grows by p, every old vertex's outward
+offset grows by p, and the free tip has the SAME color and the
+SAME outward offset e as the old mark had before attachment.
+
+Consequently two arms at arbitrary marks v,w in a fixed alpha
+core can be restored as follows. First add a 2p-arm at v when
+p>e(v), invert the two bands, then add a 2q-arm at w whenever
+q>c(w)-1-e(w). The bound for the second arm is independent of
+the size of the first. This includes v=w and equal arm lengths.
+
+Three arms. If the main consequence failed, choose a sequence of
+exceptions of unbounded total length. Pass to a subsequence on
+which every length is fixed or tends to infinity, their ordering
+is fixed and all parities are fixed. Incorporate bounded paths
+into H. At each remaining site install a fixed prefix of matching
+parity (even zero is allowed); further extension will be at its
+tip. At one growing site choose this prefix sufficiently long,
+of the same parity, to make the whole fixed seed alpha by Kotzig's
+theorem. This choice is made AFTER the other fixed prefixes.
+The resulting core has fixed order C and all residual lengths
+are even. For one or two residual arms use the basic operations.
+
+For three, denote the shortest residual length by 2p, with the
+other two at least 2p (choose the shortest after taking prefixes).
+Put q=floor(p/2)-C and q'=p-q. For p sufficiently large, first
+append 2q vertices of the shortest arm, at a mark of outward
+offset e in a class of size c. Its tip has offset e. Invert the
+bands; that tip now has offset c+q-1-e<q'. Append the remaining
+2q' vertices there. This completes the shortest arm as a single
+path. For ANY vertex of the fixed core, with original class size
+c0 and offset e0, its current outward and inward offsets are
+              q'+c0-1-e0    and    q+e0.
+Indeed the first attachment increments e0 by q, inversion sends
+it to c0-1-e0, and the second increments that by q'. Both
+quantities are <p for large p. Thus the second arm fits at its
+chosen site. Invert the bands once more: the third site's new
+outward offset equals its inward offset BEFORE attaching the second
+arm, since an even path attachment increases class size and
+outward offset by the same amount. The third arm fits as well.
+All constructed orders are alpha. This contradicts the sequence
+of exceptions and proves the fixed-core statement.
+
+Internal insertion lemma. In an alpha tree with m edges choose
+an edge from low rank x to high rank y. It can be replaced by a
+path with 4p new internal vertices, preserving alpha, whenever
+                   p>max(x,y-a).
+One can invert both bands first for the alternative bound
+p>max(a-1-x,m-y). Attach a 2p-arm at x. Invert the bands of the
+enlarged tree. The old endpoints become x'=a-1-x, y'=a+m+2p-y,
+and the tip has rank x'+p. The upper distance of y' is y-a<p.
+Append a 2p-arm at y' by a low join. Its tip is y'+2p; the first
+tip is now x'+2p. Their difference is y'-x', precisely the current
+old edge length. Delete that edge and join the tips. This is one
+subdivision of the chosen edge and the new tip edge crosses bands.
+Each old vertex of initial class size c0 and outward offset e0
+now has outward offset p+c0-1-e0 and inward offset p+e0.
+
+Mixed consequence. Fix one edge to subdivide and one vertex at
+which to append a pendant path (it can be an endpoint of the edge).
+All but finitely many pairs of counts give alpha trees. If one
+count is bounded along a candidate sequence of exceptions, pass to
+a constant count, then use Kotzig at the other site. Otherwise
+install a fixed prefix at the pendant site to make the residual
+length 2p even. Shorten the designated edge to a fixed path with
+the right residue so that 4q internal vertices remain to insert;
+choose this fixed path sufficiently long for the seed to be alpha
+by Kotzig. Here p and q both tend to infinity; mark any edge on
+the fixed replacement path. If p>=3q/2, insert 4q there first.
+The pendant site's offset is now <=q+C, where C is the seed
+order, so the pendant path fits. If p<3q/2 instead construct
+the pendant arm in two pieces as in the three-arm proof. Both
+offsets of every seed vertex are then at most p/2+2C+2. This
+is <q for large q. The internal insertion lemma applies because
+x is the lower vertex's outward offset and y-a is the upper
+vertex's inward offset. This covers the other regime including
+comparable growth. All uses of a fixed seed are independent of
+the subsequent diverging lengths.
+
+For two distinct internal edges the same seed preparation proves
+alpha-labelability whenever the ABSOLUTE DIFFERENCE between the
+two numbers of subdivisions is sufficiently large for the fixed
+core. In a contrary sequence with both counts diverging, fix their
+residues mod four, choose a fixed alpha seed by Kotzig at one edge
+after fixing the remnant at the other, and let the residual counts
+be 4p<=4q with q-p tending to infinity. Insert on the first edge;
+each offset needed at the second is now at most p+C. Hence the
+second insertion succeeds. Bounded smaller counts again reduce to
+Kotzig. For two INTERNAL edges with bounded length difference this
+last argument provides no general result. None of the asymptotic
+claims rules out finite exceptions or trees with growing cores.

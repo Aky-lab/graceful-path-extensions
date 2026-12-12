@@ -1,0 +1,70 @@
+Two smaller trees joined at their actual orders
+
+Let B be a gracefully ordered tree of order b, and open its gap h
+just before rank h (including exterior gaps). Place a gracefully
+ordered tree of order k on [h,h+k-1]. Old B ranks >=h rise by k.
+For some choice of one joining edge the following two conditions,
+together, are necessary and sufficient.
+* The old lengths of B-edges not crossing h are precisely
+  k,2k,...,tk for some t>=0.
+* The two prescribed joining vertices have distance (t+1)k in the
+  combined order.
+This includes empty noncrossing set and singletons on either side.
+
+Proof. Internal differences of the inserted tree fill [1,k-1].
+Each old length d maps to d or d+k. For distinctness along each
+residue class mod k the crossing indicators must form a suffix.
+Every d from 1 through min(b-1,k-1) must cross, otherwise it
+collides with an internal color. Therefore all nonmultiples of k
+cross; the noncrossing multiples form the indicated initial run.
+Conversely the map has no collisions, leaves the internal range
+alone, and its only vacancy outside that range is (t+1)k.
+This follows along the residue classes, or by comparing with the
+all-crossing map and shifting its first t multiples back by k.
+
+verify_interval_tree_joins.py generates all orders attainable by
+recursive joins from singletons, retaining both orientations of
+each component up to simultaneous reflection. Independent tree
+generation by adjoining a leaf supplies the denominator. Counts
+at orders 12,13,14 are respectively 38405,140093,508126 orders
+up to reflection and all 551,1301,3159 shapes. Shape coverage does
+not give a general compatible decomposition or an induction proof.
+
+A strict limitation of restricting each outer piece to an alpha
+tree with EVERY edge crossing h. Write S_k for k paths of length
+two at one center. For k>=4 this restricted recursion cannot
+construct S_k, even allowing arbitrarily large alpha pieces.
+In any graceful order its center has rank 0 or 1 up to reflection:
+the largest two differences meet and cannot both be leaf-matching
+edges. If the center is 1, the forced arm is (1,2k,0).
+
+In an alpha order of S_j with any extra ordinary center leaves,
+put its center low, at rank c. All high vertices neighbor the
+center. For c=0 its spokes use every difference above j, leaving
+1,...,j to the j leaf-matching edges. The alpha differences 1 and
+2 cannot belong to disjoint edges (both candidate pairs for 2
+meet the unique pair for 1). Thus c=0 is impossible for j>=2.
+For c=1 the spokes miss 1,...,j-1 and the largest difference;
+the same contradiction applies for j>=3.
+
+A center-zero order on S_k plus any number of direct leaves for
+k>=3 cannot be recursively built by all-crossing joins. If the
+outer component contains the center, it still has at least k-1
+whole arms and the center must be zero there (reflect globally
+first if necessary); this violates the alpha property above.
+If the inner component contains the center, a nonsingleton outer
+piece occupies both extremes. A singleton outer piece leaving the
+center at zero must be a direct leaf at the other extreme, which
+can simply be deleted, preserving center zero. Induct on the
+number of direct leaves, including the possibility of an alpha
+base, excluded by the same argument. For center one on S_k,
+k>=4, an outer component containing the center has it at low
+rank one or zero after compression: outside high ranks begin
+at least at 2 for a nonsingleton outer piece. It has at least
+k-1 whole arms. A singleton center component cannot occur here.
+If the center is inside, the outside is a leaf or a whole arm.
+A singleton occupies 0 or 2k; only 0 is a leaf. Deleting it
+leaves center zero on S_(k-1) with one direct leaf. If a whole
+arm is outside it occupies both extremes, forcing the same arm,
+and the inner S_(k-1) has center zero. Both contradict the
+preceding induction. These trees themselves are graceful.

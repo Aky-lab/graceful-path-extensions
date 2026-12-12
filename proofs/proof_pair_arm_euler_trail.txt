@@ -1,0 +1,71 @@
+Repeated exact attachment of two-edge arms
+
+Fix a gracefully labeled core of order b>=2. At its unique unit
+edge let h be the separating cut (before the larger of its two
+ranks). A consecutive block of order k>=2 can only be inserted
+at h if all old core lengths and all inner lengths are to remain
+graceful after compression: length one already occurs inside the
+packet, so the old unit edge must be stretched. Using
+proof_exact_interval_tree_joins.txt, the noncrossing lengths at
+h must be k,...,tk for some t>=0. If the set is nonempty, k is
+forced by its minimum.
+
+For k=2 assume that initial criterion holds. Prescribe any number
+of two-edge arms at any original core vertices. Fold each low
+original rank p<h to x=p, and each original high rank q>=h to
+x=2h-1-q. Make one copy of the line edge {x-1,x} for every arm
+at the folded rank x. The arms can all be attached by successive
+exact interval joins of two vertices EACH, with graceful
+intermediates, iff these edges can be traversed in an Euler
+trail starting at h-2(t+1). An empty trail is allowed.
+This is a necessary and sufficient test for this specific history,
+not for gracefulness by every method.
+
+To check it, after K insertions let the current cut be H=h+K
+and the noncrossing differences 2,...,2t' (t' may have grown).
+Set l=H-2(t'+1) and r=H+2t'-2K, so l+r=2h-2. Insert two
+ranks H,H+1, joined by a unit edge. To get bridge 2(t'+1),
+the old left parent must be l or l+1; the old right parent in
+ORIGINAL coordinates must be r or r+1. The current unit gap
+moves to H+1. The old noncrossing list persists and the new
+bridge is appended to it exactly when it does not cross this gap.
+For a left parent l+1 or a right parent r the bridge crosses,
+so the state l increases by one. Either parent's folded rank is
+l+1. For a left parent l or right parent r+1 it decreases by one,
+and the folded rank is l. Thus each required arm is one traversal
+of its stated edge in either direction. Conversely a traversal
+chooses precisely the endpoint order required for that physical
+parent. Labels of all old vertices remain tracked on the same sides
+as the gap moves inward. The line multigraph's usual connectivity
+and endpoint degree parity conditions therefore suffice.
+
+Immediate examples. From any alpha-labeled core, t=0. Arbitrary
+positive EVEN arm counts at every vertex work: the folded support
+is an interval touching the initial state, all degrees even.
+More generally zeros are permitted if the nonempty support still
+meets that Euler condition; the formula also allows odd counts.
+For a star centered at zero with m>=2 leaves, attach arbitrary
+numbers of two-edge arms at its leaves and none at the center.
+If one leaf has an even count (zero allowed), put it at rank 1,
+then put positive odd counts in the next ranks, positive even
+counts after them, unused leaves last. The first line edge is
+{ -1,0 } with even multiplicity; from initial -1 the odd edges
+form a consecutive path going left. Positive even edges after
+them extend the connected support without changing endpoint
+parities. If no odd counts occur, connectivity still holds.
+These orders prove gracefulness at the original target sizes.
+
+A limitation of changing the packet size mid-history. After inserting
+a k-packet at a valid cut, let F be the noncrossing set at the
+unit gap of its own local graceful order. At the new global unit
+gap the noncrossing set is F together with k,...,(t+e)k, where
+e is 1 for a noncrossing joining edge and 0 otherwise. Old edges
+and the joining edge give exactly those multiples and F is below k.
+If t+e>=2, any further insertion of order k'>=2 must use k'=k
+and F must be empty. Indeed k and 2k would both have to belong
+to the initial segment of k'-multiples; k' then divides k, and
+for a proper divisor the required k+k' is absent. If t+e=1,
+a decrease can only be to a divisor k' of k, and such a decrease
+starts with at least two noncrossing multiples. This explains why
+the heterogeneous-length construction in proof_close_length_path_batches.txt
+assigns all joining colors simultaneously.

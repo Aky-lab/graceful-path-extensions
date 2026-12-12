@@ -1,0 +1,5 @@
+import ExactPath.TreeBranchPatternQuotientLeaves
+#print axioms ExactPath.orderedBranchSubdivisionLeavesEquiv
+#print axioms ExactPath.PacketContraction.rootedQuotientSubdivisionIso
+#print axioms ExactPath.PacketContraction.treeQuotientLeavesEquiv
+#print axioms ExactPath.PacketContraction.treeQuotient_small_leaf_balanced_alpha

@@ -1,0 +1,118 @@
+\section[Two regions of subdivision lengths]{Two regions of subdivision lengths admitting $\alpha$-labelings}
+Fix a tree $H$ and a nonempty set $F$ of its edges. Contract each
+component of $H-F$ to a vertex, obtaining a tree $K$. Write $L_e$ for
+the prescribed replacement length of $e\in F$. The number of sites
+is fixed for each conclusion, but can be chosen arbitrarily large.
+
+\begin{theorem}
+Suppose $K$ is subcubic and has a leaf-to-leaf spine with each remaining
+edge a single pendant arm. In spine order the arm lengths first weakly
+decrease and then weakly increase. At each junction both incident spine
+edges are at least as long as its arm. Among vectors satisfying these
+conditions only finitely many fail to give an $\alpha$-labeling.
+\end{theorem}
+
+\begin{theorem}
+Root any $K$, split its root branches into two sides, and fix an order
+on the edges of each side with ancestors first. Let $O(e)$ consist of
+the earlier edges of that side outside the ancestral path to $e$.
+For each fixed $\eta>0$, only finitely many vectors satisfying
+\[
+ L_e\ge(1+\eta)\sum_{j\in O(e)}L_j\qquad(e\in F)
+\]
+fail to give an $\alpha$-labeling.
+\end{theorem}
+
+\paragraph{Joining path pieces.}
+Index each bipartition class separately from zero. Replacing the second
+class's indices $i$ by $n-1-i$ shows that an $\alpha$-order on $n$
+vertices is equivalent to edge sums $0,\ldots,n-2$. Put consecutive
+pieces in consecutive intervals in each class. Appending a piece to
+a tree of order $S$ leaves just the bridge sum $S-1$ to realize.
+It is realized exactly when the old port's deficit (its distance from
+the last index of its class) equals the new port's local index.
+
+On a path of order $n$, the sum of all edge sums equals twice the sum
+of its vertex indices less the two endpoint indices. Consequently
+the endpoint indices sum to $\lceil n/2\rceil-1$, for both parities.
+An incoming endpoint index therefore equals the deficit at the opposite
+tip. By \href{https://doi.org/10.1016/j.disc.2007.03.046}{Cattell's
+endpoint theorem}, each endpoint index in the range is available,
+apart from the possible midpoint when $n>1$ is $1$ modulo four.
+If both links use the same endpoint, a path of $d$ edges instead sends
+an input $x$ to the deficit $\lfloor d/2\rfloor-x$.
+
+\paragraph{Constructing the two quotients.}
+For positive limiting relative lengths $\lambda_e$, choose large
+even piece counts $k_e$ approximating $D\lambda_e$ with fixed small
+absolute error. The quotient uses $k_e$ edges per connector except
+one central connector which uses $k_e-1$. Its vertices partition
+into paths of even order $k_e$, so any $\alpha$-order has midpoint cut.
+
+For the spine theorem let $h_i$ be half the limiting length of arm $i$.
+At an index minimizing $h_i$ choose an entry strictly between zero and
+$h_i$. Propagate $x_{i+1}=h_i-x_i$ forwards and backwards. Moving
+away from the minimum, the $h_i$ weakly increase, so both indices at
+each junction are strictly between zero and $h_i$. Each transmitted
+index is also strictly below half the length of its connecting spine
+segment, by the incident-edge hypothesis. These strict inequalities
+hold on an open interval of starting values. In the integer quotient
+make each junction and its arm one piece and use the interior vertices
+of each intervening spine segment as a path piece. The exterior pieces
+omit only their junction. Multiplication by $D$, rounding the lengths,
+and using the integer floor in the reflection change each propagated
+index by a bounded amount for this fixed pattern. A closed subinterval
+of the open interval therefore gives linearly many admissible integer
+starts as $D$ grows. Each piece excludes at most one for the endpoint
+midpoint exception, since every index has slope $1$ or $-1$ in the
+initial choice. This gives the chain of required bridges. With no
+junction the quotient is simply a path.
+
+For the ordered theorem write $a_e=k_e/2$. Positive relative lengths
+give $\lambda_e>\sum_{j\in O(e)}\lambda_j$, also when the sum is zero.
+Thus the approximants may be chosen with $a_e>\sum_{j\in O(e)}a_j$.
+Choose the first edge $c$ of a nonempty side as central and call that
+side right. Its packet includes the root. Every other packet excludes
+its parent endpoint, giving two classes of width $a_e$ in every packet.
+Start with proximal index zero on $c$. Append right packets at the
+ends of both index lists, matching the parent's deficit. A packet
+transmits this deficit to its distal tip, and each later addition
+increases old deficits by its width. Thus the required index is
+$\sum_{j\in O(e)}a_j$ within the branch of $c$, and one less in other
+right branches since the initial root deficit was $a_c-1$.
+Prepend left packets at the beginnings of the two lists instead.
+Reversing both lists interchanges index and deficit, and the root
+index is still zero when prepending begins. The required deficit is
+now exactly $\sum_{j\in O(e)}a_j$. All required indices fit the even
+paths. This construction works for arbitrary positive integer widths
+satisfying the strict inequalities, including small widths.
+
+\paragraph{Restoring the target lengths.}
+In a putative infinite exceptional sequence, pass to a subsequence so
+that bounded coordinates are constant and the others diverge. Contract
+bounded edges into the host. Among diverging edges normalize by the
+largest length and take limits. Contracting edges of zero limit gives
+the major tree. A surviving positive arm has both neighboring spine
+edges positive, keeping its junction distinct. The remaining arms form
+a subsequence of a valley. Cutting the major edges leaves minor
+components whose junctions still have both guards, extending an end
+of their spine to a leaf if necessary. For the ordered theorem, edge
+contractions and restrictions to rooted components preserve ancestry
+among surviving edges. Inherited side orders only drop nonnegative
+summands. The same arguments apply to the initial bounded coordinates.
+
+Induct on the number of sites. Each varying minor component thus has
+an $\alpha$-labeling eventually. A fixed component uses a bounded
+stub of an incident major connector to obtain an $\alpha$-seed by the
+one-edge theorem. The compound-piece assembly used in Section~1 applies
+with these seeds of sublinear order and the even counts chosen above.
+Specifically, simultaneous approximation at half tolerance followed
+by doubling allows arbitrarily large fixed $D$. The size corrections
+and port margins depend on the fixed number of major edges, and the
+single-edge quotient is covered by the same construction. The assembly
+restores every prescribed length. Internal edges cross its central
+block cut, and each bridge crosses it because its two quotient labels
+straddle the midpoint. The assembled target is therefore $\alpha$,
+contradicting the exceptional sequence. The detailed margin estimates
+are in the five-site proof and the midpoint-cut argument in the
+four-leaf-pattern proof.
